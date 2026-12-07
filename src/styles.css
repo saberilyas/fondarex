@@ -154,3 +154,65 @@
     color: var(--color-foreground);
   }
 }
+
+/* ===== FONDAREX — thème du site ===== */
+@theme {
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #16181d;
+  --color-ink-2: #1f232b;
+  --color-ink-3: #2a2f39;
+  --color-concrete: #e9e6e1;
+  --color-concrete-2: #d8d3cb;
+  --color-safety: #f97316;
+  --color-safety-2: #ea580c;
+  --color-sun: #fbbf24;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-concrete);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grille de plan (blueprint) */
+.blueprint {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Texture béton légère */
+.concrete-texture {
+  background-image:
+    radial-gradient(rgba(22,24,29,0.06) 1px, transparent 1.2px),
+    radial-gradient(rgba(22,24,29,0.04) 1px, transparent 1.2px);
+  background-size: 7px 7px, 13px 13px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* Bande de chantier */
+.hazard {
+  background: repeating-linear-gradient(-45deg, var(--color-sun) 0 18px, var(--color-ink) 18px 36px);
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.35);
+}
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee { animation: marquee 32s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@keyframes float-y { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.float-y { animation: float-y 4s ease-in-out infinite; }
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(12px) scale(.97) } to { opacity: 1; transform: none } }
+.fade-in-up { animation: fade-in-up .5s cubic-bezier(.22,1,.36,1) both; }

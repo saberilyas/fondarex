@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import FondarexApp from "@/components/FondarexApp";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "FONDAREX" }] }),
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "FONDAREX — Terrassement, Démolition, Maçonnerie & Béton armé" },
+      {
+        name: "description",
+        content:
+          "Entreprise de gros œuvre : terrassement, démolition sans explosifs, maçonnerie et béton armé. Devis gratuit sous 48 h.",
+      },
+    ],
+  }),
+  component: FondarexApp,
 });
-
-function Index() {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <h1 className="text-4xl font-bold">FONDAREX</h1>
-    </div>
-  );
-}
